@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بسمة | عالمك الصغير للفرح</title>
+<meta name="claude:search" content="بسمة صفحة ويب عربية للأطفال فيها ألعاب وتمارين تخفف الملل والتوتر: اختيار المزاج، بالون تنفس، فرقعة فقاعات، لعبة ذاكرة، ولوحة رسم، مع قسم نصائح للأهل. ألوانها دافئة وهادئة بأسلوب مرح. تشبه مواقع الألعاب التعليمية والصحة النفسية للأطفال.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#2a1f4f; --purple:#a78bfa; --pink:#ff5d7a; --yellow:#ffc43d;
+  --green:#3dbf8f; --sky:#6ec3f5; --cream:#fff4e6; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--cream);color:var(--navy);line-height:1.8}
+
+/* ===== شريط التنقل (سطر واحد دائماً) ===== */
+nav{position:sticky;top:8px;z-index:50;margin:8px auto 0;max-width:1100px;width:calc(100% - 20px);
+  background:#fff;border-radius:22px;box-shadow:0 6px 0 rgba(42,31,79,.12);
+  display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;padding:8px 10px;overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--navy);font-weight:700;
+  font-size:.82rem;padding:6px 8px;border-radius:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--cream);outline:none}
+
+/* ===== الواجهة ===== */
+.hero{margin-top:-60px;padding:110px 20px 70px;text-align:center;
+  background:linear-gradient(#bfe6ff,#e8f6ff 70%,var(--cream))}
+.sun{font-size:5.5rem;animation:float 4s ease-in-out infinite}
+.logo{font-size:5rem;font-weight:900;color:var(--navy);text-shadow:4px 4px 0 var(--yellow),7px 7px 0 var(--purple);line-height:1.3}
+.hero p{max-width:340px;margin:10px auto 22px;font-size:1.05rem}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.btn{border:none;font-family:inherit;font-weight:700;font-size:1rem;color:#fff;background:var(--pink);
+  padding:10px 26px;border-radius:30px;cursor:pointer;box-shadow:0 5px 0 #c93d59;text-decoration:none;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c93d59}
+.btn.dark{background:var(--navy);box-shadow:0 5px 0 #130c2e}
+
+main{max-width:1100px;margin:0 auto;padding:22px 16px 0;display:grid;grid-template-columns:1fr;gap:22px}
+#mood,#contact{grid-column:1/-1}
+@media (min-width:860px){main{grid-template-columns:repeat(2,1fr);gap:26px;padding:30px 28px 0}}
+@media (min-width:860px){.sky{height:320px}canvas{height:260px}.moods button{font-size:2.6rem;padding:10px 0}}
+.card{background:#fff;border-radius:26px;padding:22px;margin:0;box-shadow:0 8px 0 rgba(42,31,79,.1);border-top:9px solid var(--c,var(--pink))}
+.card h2{display:flex;align-items:center;gap:10px;font-size:1.5rem;margin-bottom:4px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:var(--c,var(--pink))}
+.card>p{margin-bottom:12px;font-size:.95rem}
+.center{text-align:center}
+
+/* مزاجي */
+.moods{display:flex;justify-content:space-between;gap:6px;margin:10px 0}
+.moods button{flex:1;font-size:2rem;background:var(--cream);border:3px solid transparent;border-radius:18px;padding:6px 0;cursor:pointer}
+.moods button.on{border-color:var(--pink);background:#ffe3e8}
+#moodMsg{min-height:56px;font-weight:700;background:var(--cream);border-radius:16px;padding:10px 14px}
+
+/* البالون */
+.ring{width:240px;height:240px;margin:6px auto 14px;border:3px dashed #cfc3f7;border-radius:50%;display:grid;place-items:center}
+.balloon{width:110px;height:140px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 35% 30%,#ff9db0,var(--pink));
+  display:grid;place-items:center;color:#fff;font-weight:900;position:relative;transition:transform 4s ease-in-out}
+.balloon::after{content:"";position:absolute;bottom:-34px;left:50%;width:3px;height:34px;background:var(--navy)}
+
+/* الفقاعات */
+.score{font-weight:900;font-size:1.1rem;margin-bottom:8px}
+.sky{position:relative;height:260px;border-radius:20px;overflow:hidden;margin-bottom:14px;
+  background:linear-gradient(#e8f6ff,var(--sky))}
+.hint{position:absolute;inset:0;display:grid;place-items:center;color:#3a6d93;font-weight:700;pointer-events:none;text-align:center;padding:0 20px}
+.bubble{position:absolute;bottom:-70px;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.35) 40%,rgba(160,120,255,.35));
+  border:2px solid rgba(255,255,255,.8);animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-340px)}}
+
+/* الذاكرة */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 16px}
+.tile{aspect-ratio:1;border:none;border-radius:16px;font-size:2rem;background:var(--purple);
+  box-shadow:0 5px 0 #7c5fd6;cursor:pointer;color:transparent;transition:transform .2s}
+.tile.open,.tile.done{background:#fff;color:inherit;box-shadow:0 5px 0 #d8d2ee;border:2px solid #e6e0fa}
+.tile.done{background:#d9f7ea;border-color:var(--green)}
+
+/* الرسم */
+.colors{display:flex;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.colors button{width:34px;height:34px;border-radius:50%;border:3px solid var(--navy);cursor:pointer}
+.colors button.on{outline:3px solid var(--pink);outline-offset:2px}
+canvas{display:block;width:100%;height:210px;background:#fff;border:3px solid var(--navy);border-radius:16px;touch-action:none;margin-bottom:14px}
+
+/* للأهل + تواصل */
+.parents ul{padding-right:22px}
+.parents li{margin:8px 0}
+input,textarea{width:100%;font-family:inherit;font-size:1rem;padding:10px 14px;margin-bottom:10px;border:2px solid #e3dcf7;border-radius:14px;background:var(--cream)}
+textarea{min-height:90px;resize:vertical}
+#sent{margin-top:10px;font-weight:700;color:var(--green)}
+
+footer{background:var(--navy);color:#fff;text-align:center;padding:28px 20px;margin-top:40px;border-radius:40px 40px 0 0}
+footer b{color:var(--yellow);font-size:1.4rem}
+footer .credit{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);font-size:.9rem;opacity:.85}
+
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero .deco{position:absolute;z-index:0;pointer-events:none}
+.hero .rainbow{top:70px;left:50%;transform:translateX(-50%);width:min(620px,92%);opacity:.9}
+.hero .cloud{width:130px;opacity:.95;animation:drift 9s ease-in-out infinite}
+.hero .c1{top:120px;right:6%}
+.hero .c2{top:210px;left:5%;width:100px;animation-delay:-4s}
+.hero .fl{font-size:2.2rem;animation:float 5s ease-in-out infinite}
+.hero .f1{top:130px;left:12%}.hero .f2{top:90px;right:14%;animation-delay:-2s}.hero .f3{bottom:70px;left:22%;animation-delay:-3s}.hero .f4{bottom:90px;right:20%;animation-delay:-1s}
+@keyframes drift{50%{transform:translateX(18px)}}
+.friends{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;background:#fff;border-radius:26px;padding:18px;box-shadow:0 8px 0 rgba(42,31,79,.1);border-top:9px solid var(--yellow)}
+.friends svg{width:84px;height:84px;transition:transform .2s}
+.friends svg:hover{transform:translateY(-8px) rotate(-4deg)}
+.friends .say{flex-basis:100%;text-align:center;font-weight:900;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#mood">مشاعري</a><a href="#breath">تنفّس</a><a href="#bubbles">فقاعات</a>
+  <a href="#memory">ذاكرة</a><a href="#draw">رسم</a><a href="#parents">للأهل</a>
+</nav>
+
+<header class="hero">
+  <svg class="deco rainbow" viewBox="0 0 400 200" fill="none" stroke-width="14" aria-hidden="true"><path d="M20 200A180 180 0 0 1 380 200" stroke="#ff5d7a"/><path d="M34 200A166 166 0 0 1 366 200" stroke="#ffc43d"/><path d="M48 200A152 152 0 0 1 352 200" stroke="#3dbf8f"/><path d="M62 200A138 138 0 0 1 338 200" stroke="#6ec3f5"/><path d="M76 200A124 124 0 0 1 324 200" stroke="#a78bfa"/></svg>
+  <svg class="deco cloud c1" viewBox="0 0 120 60" aria-hidden="true"><path d="M25 50a18 18 0 0 1 2-36 25 25 0 0 1 48-6 20 20 0 0 1 28 14 16 16 0 0 1-2 28z" fill="#fff"/></svg>
+  <svg class="deco cloud c2" viewBox="0 0 120 60" aria-hidden="true"><path d="M25 50a18 18 0 0 1 2-36 25 25 0 0 1 48-6 20 20 0 0 1 28 14 16 16 0 0 1-2 28z" fill="#fff"/></svg>
+  <span class="deco fl f1" aria-hidden="true">🎈</span><span class="deco fl f2" aria-hidden="true">⭐</span><span class="deco fl f3" aria-hidden="true">✨</span><span class="deco fl f4" aria-hidden="true">🦋</span>
+  <div class="sun">🌞</div>
+  <h1 class="logo">بسمة</h1>
+  <p>عالمك الصغير للفرح: ألعاب، ألوان، وتمارين تهدّئ القلب.</p>
+  <a class="btn" href="#mood">هيا نلعب</a>
+</header>
+
+<main>
+
+<section class="friends" aria-label="أصدقاء بسمة">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="25" cy="25" r="13" fill="#b9774a"/><circle cx="75" cy="25" r="13" fill="#b9774a"/><circle cx="50" cy="55" r="38" fill="#c98b5a"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#f3d9bd"/><circle cx="38" cy="48" r="4" fill="#2a1f4f"/><circle cx="62" cy="48" r="4" fill="#2a1f4f"/><ellipse cx="50" cy="60" rx="5" ry="3.5" fill="#2a1f4f"/><path d="M42 70q8 7 16 0" stroke="#2a1f4f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="29" cy="62" r="5" fill="#ff9db0" opacity=".7"/><circle cx="71" cy="62" r="5" fill="#ff9db0" opacity=".7"/></svg>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="35" cy="22" rx="10" ry="24" fill="#fff" stroke="#e6e0fa" stroke-width="2"/><ellipse cx="65" cy="22" rx="10" ry="24" fill="#fff" stroke="#e6e0fa" stroke-width="2"/><ellipse cx="35" cy="24" rx="5" ry="16" fill="#ffb3c4"/><ellipse cx="65" cy="24" rx="5" ry="16" fill="#ffb3c4"/><circle cx="50" cy="60" r="34" fill="#fff" stroke="#e6e0fa" stroke-width="2"/><circle cx="39" cy="54" r="4" fill="#2a1f4f"/><circle cx="61" cy="54" r="4" fill="#2a1f4f"/><ellipse cx="50" cy="64" rx="4" ry="3" fill="#ff7d98"/><path d="M42 71q8 7 16 0" stroke="#2a1f4f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="30" cy="66" r="5" fill="#ff9db0" opacity=".7"/><circle cx="70" cy="66" r="5" fill="#ff9db0" opacity=".7"/></svg>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="18,42 22,10 46,28" fill="#ff9d3d"/><polygon points="82,42 78,10 54,28" fill="#ff9d3d"/><circle cx="50" cy="58" r="36" fill="#ffb85c"/><circle cx="38" cy="52" r="4" fill="#2a1f4f"/><circle cx="62" cy="52" r="4" fill="#2a1f4f"/><polygon points="46,61 54,61 50,66" fill="#ff7d98"/><path d="M42 71q8 7 16 0" stroke="#2a1f4f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 60h16M14 68l16-4M86 60H70M86 68l-16-4" stroke="#2a1f4f" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6l12 26 28 4-20 20 5 28-25-14-25 14 5-28L10 36l28-4z" fill="#ffc43d" stroke="#f0a500" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="46" r="3.5" fill="#2a1f4f"/><circle cx="59" cy="46" r="3.5" fill="#2a1f4f"/><path d="M43 57q7 6 14 0" stroke="#2a1f4f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  <div class="say">أهلاً يا صديقي! هيا نلعب معاً 💛</div>
+</section>
+
+<section class="card" id="mood" style="--c:var(--pink)">
+  <h2><span class="ico">💛</span>كيف تشعر اليوم؟</h2>
+  <p>اضغط على الوجه الذي يشبهك، وسأقترح عليك نشاطاً.</p>
+  <div class="moods" id="moods">
+    <button data-m="happy" aria-label="سعيد">😄</button>
+    <button data-m="calm" aria-label="هادئ">😌</button>
+    <button data-m="bored" aria-label="مَلَل">😐</button>
+    <button data-m="sad" aria-label="حزين">😢</button>
+    <button data-m="angry" aria-label="غاضب">😠</button>
+  </div>
+  <div id="moodMsg">اختر وجهاً لنبدأ 🌈</div>
+</section>
+
+<section class="card center" id="breath" style="--c:var(--purple)">
+  <h2><span class="ico">🎈</span>بالون التنفّس</h2>
+  <p>شهيقاً عندما ينتفخ البالون، وزفيراً عندما يصغر.</p>
+  <div class="ring"><div class="balloon" id="balloon"><span id="bTxt">استعد</span></div></div>
+  <button class="btn dark" id="bBtn">ابدأ</button>
+</section>
+
+<section class="card" id="bubbles" style="--c:var(--sky)">
+  <h2><span class="ico">🫧</span>فرقع الفقاعات</h2>
+  <p>كل فقاعة تفرقعها تمنحك نقطة.</p>
+  <div class="score">النقاط: <span id="score">0</span></div>
+  <div class="sky" id="sky"><div class="hint" id="hint">اضغط «العب» وفرقع الفقاعات 🫧</div></div>
+  <div class="center"><button class="btn" id="pBtn">العب</button></div>
+</section>
+
+<section class="card center" id="memory" style="--c:var(--green)">
+  <h2><span class="ico">🧩</span>لعبة الذاكرة</h2>
+  <p>اعثر على كل صورتين متشابهتين. المحاولات: <b id="tries">0</b></p>
+  <div class="grid" id="grid"></div>
+  <div id="win" role="status" style="min-height:28px;margin-bottom:8px;font-weight:900;color:var(--green)"></div>
+  <button class="btn dark" id="mBtn">لعبة جديدة</button>
+</section>
+
+<section class="card center" id="draw" style="--c:var(--yellow)">
+  <h2><span class="ico">🎨</span>لوحتي الملونة</h2>
+  <p>اختر لوناً وارسم بإصبعك أو بالماوس.</p>
+  <div class="colors" id="colors"></div>
+  <canvas id="cv"></canvas>
+  <button class="btn dark" id="cBtn">لوحة جديدة</button>
+</section>
+
+<section class="card parents" id="parents" style="--c:var(--yellow)">
+  <h2><span class="ico">👨‍👩‍👧</span>للأهل</h2>
+  <p>نصائح بسيطة تساعد طفلك على الهدوء:</p>
+  <ul>
+    <li>خصصوا 10 دقائق يومياً للعب معه بدون شاشات.</li>
+    <li>جرّبوا بالون التنفّس معه قبل النوم.</li>
+    <li>اسألوه «كيف كان يومك؟» واستمعوا دون مقاطعة.</li>
+    <li>إذا استمر القلق أو الحزن مدة طويلة، استشيروا مختصاً.</li>
+  </ul>
+</section>
+
+<section class="card" id="contact" style="--c:var(--purple)">
+  <h2><span class="ico">📩</span>تواصل معنا</h2>
+  <input id="cName" type="text" placeholder="اسمك">
+  <textarea id="cMsg" placeholder="رسالتك"></textarea>
+  <button class="btn" id="sendBtn">إرسال</button>
+  <div id="sent" role="status"></div>
+</section>
+
+</main>
+
+<footer>
+  <b>بسمة</b>
+  <p>صُمّم بحب لأطفالنا</p>
+  <p class="credit">مشروع تصميم ويب – الكلية التقنية</p>
+</footer>
+
+<script>
+/* ===== مزاجي ===== */
+const tips={
+  happy:"جميل! شاركنا فرحتك وفرقع بعض الفقاعات 🫧",
+  calm:"ممتاز! لوّن لوحة هادئة 🎨",
+  bored:"ما رأيك بلعبة الذاكرة؟ 🧩",
+  sad:"لا بأس يا بطل. جرّب بالون التنفّس 🎈 ثم احضن شخصاً تحبه 🤗",
+  angry:"خذ نفساً عميقاً مع بالون التنفّس 🎈 وسيهدأ قلبك"
+};
+document.querySelectorAll('#moods button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#moods button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('moodMsg').textContent=tips[b.dataset.m];
+});
+
+/* ===== بالون التنفّس ===== */
+let bTimer=null;
+const balloon=document.getElementById('balloon'),bTxt=document.getElementById('bTxt'),bBtn=document.getElementById('bBtn');
+function breathe(inhale){
+  balloon.style.transform=inhale?'scale(1.9)':'scale(1)';
+  bTxt.textContent=inhale?'شهيق':'زفير';
+}
+bBtn.onclick=()=>{
+  if(bTimer){clearInterval(bTimer);bTimer=null;balloon.style.transform='scale(1)';bTxt.textContent='استعد';bBtn.textContent='ابدأ';return;}
+  bBtn.textContent='إيقاف';let on=true;breathe(true);
+  bTimer=setInterval(()=>{on=!on;breathe(on)},4000);
+};
+
+/* ===== الفقاعات ===== */
+let score=0,spawn=null;
+const sky=document.getElementById('sky'),hint=document.getElementById('hint'),pBtn=document.getElementById('pBtn');
+function makeBubble(){
+  const s=34+Math.random()*40,b=document.createElement('div');
+  b.className='bubble';b.style.width=b.style.height=s+'px';
+  b.style.left=Math.random()*(sky.clientWidth-s)+'px';
+  b.style.animationDuration=(4+Math.random()*3)+'s';
+  b.onpointerdown=()=>{score++;document.getElementById('score').textContent=score;b.remove()};
+  b.onanimationend=()=>b.remove();
+  sky.appendChild(b);
+}
+pBtn.onclick=()=>{
+  if(spawn){clearInterval(spawn);spawn=null;pBtn.textContent='العب';return;}
+  hint.style.display='none';pBtn.textContent='توقف';
+  spawn=setInterval(makeBubble,700);
+};
+
+/* ===== لعبة الذاكرة ===== */
+const emojis=['🐶','🐱','🐰','🦊','🐼','🦁','🐸','🐵'];
+const grid=document.getElementById('grid');let first=null,lock=false,tries=0,found=0;
+function newGame(){
+  grid.innerHTML='';tries=0;found=0;first=null;lock=false;
+  document.getElementById('win').textContent='';
+  document.getElementById('tries').textContent=0;
+  [...emojis,...emojis].sort(()=>Math.random()-.5).forEach(e=>{
+    const t=document.createElement('button');t.className='tile';t.textContent=e;t.dataset.e=e;
+    t.onclick=()=>flip(t);grid.appendChild(t);
+  });
+}
+function flip(t){
+  if(lock||t.classList.contains('open')||t.classList.contains('done'))return;
+  t.classList.add('open');
+  if(!first){first=t;return;}
+  tries++;document.getElementById('tries').textContent=tries;
+  if(first.dataset.e===t.dataset.e){
+    first.classList.replace('open','done');t.classList.replace('open','done');first=null;found++;
+    if(found===emojis.length)document.getElementById('win').textContent='أحسنت يا بطل! 🎉';
+  }else{
+    lock=true;
+    setTimeout(()=>{first.classList.remove('open');t.classList.remove('open');first=null;lock=false},800);
+  }
+}
+document.getElementById('mBtn').onclick=newGame;newGame();
+
+/* ===== الرسم ===== */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const palette=['#2a1f4f','#a78bfa','#3b8fe0','#3dbf8f','#ffc43d','#ff5d7a','#ffffff'];
+let color=palette[5],drawing=false;
+function fitCanvas(){const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height}
+fitCanvas();
+const cBox=document.getElementById('colors');
+palette.forEach(c=>{
+  const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','لون');
+  if(c===color)b.classList.add('on');
+  b.onclick=()=>{color=c;cBox.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+  cBox.appendChild(b);
+});
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.onpointerdown=e=>{drawing=true;const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};
+cv.onpointermove=e=>{
+  if(!drawing)return;const[x,y]=pos(e);
+  ctx.lineWidth=color==='#ffffff'?22:6;ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineTo(x,y);ctx.stroke();
+};
+window.addEventListener('pointerup',()=>drawing=false);
+document.getElementById('cBtn').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);
+
+/* ===== تواصل ===== */
+document.getElementById('sendBtn').onclick=()=>{
+  const n=document.getElementById('cName').value.trim(),m=document.getElementById('cMsg').value.trim(),o=document.getElementById('sent');
+  if(!n||!m){o.style.color='#c93d59';o.textContent='اكتب اسمك ورسالتك أولاً.';return;}
+  o.style.color='';o.textContent='شكراً '+n+'! وصلتنا رسالتك 💛';
+  document.getElementById('cName').value='';document.getElementById('cMsg').value='';
+};
+</script>
+</body>
+</html>
